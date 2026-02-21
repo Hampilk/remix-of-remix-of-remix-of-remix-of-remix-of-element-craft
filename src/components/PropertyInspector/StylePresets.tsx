@@ -62,7 +62,7 @@ export const StylePresets: React.FC<StylePresetsProps> = ({ currentState, onLoad
       if (error) throw error;
       
       // Type assertion for the fetched data
-      const typedData = (data || []).map(item => ({
+      const typedData = (data || []).map((item: any) => ({
         ...item,
         state_json: item.state_json as unknown as InspectorState,
         tags: item.tags || []

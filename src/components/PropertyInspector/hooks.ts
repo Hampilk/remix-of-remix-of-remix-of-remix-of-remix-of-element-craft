@@ -7,8 +7,6 @@ import { DEFAULT_INSPECTOR_STATE } from './constants';
 // Type for breakpoint-specific state storage
 type BreakpointStates = Record<Breakpoint, Partial<InspectorState>>;
 
-const BREAKPOINT_KEYS: Breakpoint[] = ['base', 'sm', 'md', 'lg', 'xl', '2xl'];
-
 // Main state management hook with breakpoint support
 export const useInspectorState = (initialState?: Partial<InspectorState>) => {
   // Base state (shared across all breakpoints for non-responsive props)

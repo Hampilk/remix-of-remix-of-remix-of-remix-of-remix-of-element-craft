@@ -11,7 +11,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { ColorButton, SliderControl, StyledSelect, LabeledInput } from '../components';
 import { SHADOW_OPTIONS, BORDER_STYLE_OPTIONS } from '../constants';
-import type { InspectorState, BorderRadiusTab } from '../types';
+import type { InspectorState, BorderRadiusTab, Breakpoint } from '../types';
 
 // ============================================================================
 // TYPES
@@ -21,11 +21,11 @@ import type { InspectorState, BorderRadiusTab } from '../types';
  * State típusok (ha még nincs definiálva a types-ban)
  */
 export interface AppearanceState {
-  backgroundColor: string;
+  backgroundColor: string | null;
 }
 
 export interface TypographyState {
-  textColor: string;
+  textColor: string | null;
   fontFamily: string;
   fontWeight: string;
   fontSize: string;
@@ -35,8 +35,8 @@ export interface TypographyState {
 }
 
 export interface BorderState {
-  color: string;
-  ringColor: string;
+  color: string | null;
+  ringColor: string | null;
   width: string;
   style: string;
   radius: {
@@ -71,14 +71,14 @@ interface AppearanceSectionProps {
     key: K,
     nestedKey: string,
     value: string | number | null,
-    breakpoint?: string
+    breakpoint?: Breakpoint
   ) => void;
   updateDeepNestedState: <K extends keyof InspectorState>(
     key: K,
     nestedKey: string,
     deepKey: string,
     value: string | number,
-    breakpoint?: string
+    breakpoint?: Breakpoint
   ) => void;
 }
 
@@ -178,7 +178,7 @@ interface ColorsSectionProps {
   appearance: AppearanceState;
   typography: TypographyState;
   border: BorderState;
-  onColorChange: (key: string, nestedKey: string, value: string) => void;
+  onColorChange: (key: string, nestedKey: string, value: string | null) => void;
 }
 
 const ColorsSection = memo<ColorsSectionProps>(({
@@ -606,7 +606,7 @@ export const AppearanceSection = memo<AppearanceSectionProps>(({
   const handleColorChange = useCallback((
     key: string,
     nestedKey: string,
-    value: string
+    value: string | null
   ) => {
     updateNestedState(key as any, nestedKey as any, value);
   }, [updateNestedState]);

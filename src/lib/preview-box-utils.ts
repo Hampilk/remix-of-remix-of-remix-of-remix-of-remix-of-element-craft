@@ -1,6 +1,7 @@
 // PreviewBox Utility Functions
 // Separated for better testability and reusability
 
+export { calculateContrastRatio, meetsContrastRequirements } from './colors';
 import type { InspectorState } from '@/components/PropertyInspector/types';
 
 // Constants
@@ -153,54 +154,6 @@ export function buildMargin(state: InspectorState): string {
   const marginX = normalizeNumericValue(state.margin.x, 'px') || '0px';
   
   return `${marginY} ${marginX}`;
-}
-
-/**
- * Calculate relative luminance for WCAG contrast
- */
-function getLuminance(color: string): number {
-  // Simple hex to RGB conversion (can be extended for other formats)
-  const hex = color.replace('#', '');
-  const r = parseInt(hex.substr(0, 2), 16) / 255;
-  const g = parseInt(hex.substr(2, 2), 16) / 255;
-  const b = parseInt(hex.substr(4, 2), 16) / 255;
-  
-  const [rs, gs, bs] = [r, g, b].map(c => 
-    c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
-  );
-  
-  return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
-}
-
-/**
- * Calculate contrast ratio between two colors
- */
-export function calculateContrastRatio(color1: string, color2: string): number {
-  try {
-    const lum1 = getLuminance(color1);
-    const lum2 = getLuminance(color2);
-    const lighter = Math.max(lum1, lum2);
-    const darker = Math.min(lum1, lum2);
-    return (lighter + 0.05) / (darker + 0.05);
-  } catch {
-    return CONSTANTS.MIN_CONTRAST_RATIO; // Safe fallback
-  }
-}
-
-/**
- * Check if contrast meets WCAG standards
- */
-export function meetsContrastRequirements(
-  textColor: string, 
-  backgroundColor: string
-): { meets: boolean; ratio: number; level: 'AAA' | 'AA' | 'fail' } {
-  const ratio = calculateContrastRatio(textColor, backgroundColor);
-  
-  return {
-    meets: ratio >= CONSTANTS.MIN_CONTRAST_RATIO,
-    ratio: Math.round(ratio * 100) / 100,
-    level: ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : 'fail'
-  };
 }
 
 /**

@@ -9,14 +9,15 @@ import {
 import { AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import { SpacingGrid, LabeledInput, IconInput, StyledSelect, SliderControl } from '../components';
 import { POSITION_OPTIONS } from '../constants';
-import type { 
-  InspectorState, 
-  SpacingValue, 
-  MarginValue, 
-  SizeValue, 
-  PositionValue, 
-  TransformValue, 
-  Transform3DValue 
+import type {
+  InspectorState,
+  SpacingValue,
+  MarginValue,
+  SizeValue,
+  PositionValue,
+  TransformValue,
+  Transform3DValue,
+  Breakpoint
 } from '../types';
 
 // ============================================================================
@@ -29,7 +30,7 @@ interface LayoutSectionProps {
     key: K,
     nestedKey: string,
     value: string | number | null,
-    breakpoint?: string
+    breakpoint?: Breakpoint
   ) => void;
 }
 

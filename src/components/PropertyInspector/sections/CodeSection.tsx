@@ -6,7 +6,7 @@ import { Code, Copy, Check, Wand2, AlertCircle } from 'lucide-react';
 import { AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import type { InspectorState } from '../types';
+import type { InspectorState, Breakpoint } from '../types';
 
 // ============================================================================
 // TYPES
@@ -17,8 +17,9 @@ interface CodeSectionProps {
   state: InspectorState;
   /** State frissítő függvény */
   updateState: <K extends keyof InspectorState>(
-    key: K, 
-    value: InspectorState[K]
+    key: K,
+    value: InspectorState[K],
+    breakpoint?: Breakpoint
   ) => void;
 }
 
@@ -56,7 +57,7 @@ function debounce<T extends (...args: any[]) => any>(
   func: T,
   wait: number
 ): (...args: Parameters<T>) => void {
-  let timeout: NodeJS.Timeout;
+  let timeout: ReturnType<typeof setTimeout>;
   return (...args: Parameters<T>) => {
     clearTimeout(timeout);
     timeout = setTimeout(() => func(...args), wait);

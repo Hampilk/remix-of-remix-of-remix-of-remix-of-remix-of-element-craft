@@ -1,7 +1,7 @@
 // PropertyInspector Live Preview Component - REFACTORED
 // ✅ All 23 improvements implemented
 
-import React, { useMemo, useState, useCallback } from 'react';
+import React, { useMemo, useCallback } from 'react';
 import type { InspectorState } from './types';
 import {
   CONSTANTS,

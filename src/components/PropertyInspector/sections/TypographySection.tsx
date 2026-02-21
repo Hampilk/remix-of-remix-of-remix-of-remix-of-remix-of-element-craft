@@ -14,7 +14,7 @@ import {
   LETTER_SPACING_OPTIONS, 
   TEXT_ALIGN_OPTIONS 
 } from '../constants';
-import type { InspectorState, TypographyValue } from '../types';
+import type { InspectorState, TypographyValue, Breakpoint } from '../types';
 
 // ============================================================================
 // TYPES
@@ -26,15 +26,15 @@ import type { InspectorState, TypographyValue } from '../types';
 interface TypographySectionProps {
   state: InspectorState;
   updateState: <K extends keyof InspectorState>(
-    key: K, 
+    key: K,
     value: InspectorState[K],
-    breakpoint?: string
+    breakpoint?: Breakpoint
   ) => void;
   updateNestedState: <K extends keyof InspectorState>(
     key: K,
     nestedKey: string,
     value: string | number | null,
-    breakpoint?: string
+    breakpoint?: Breakpoint
   ) => void;
 }
 
